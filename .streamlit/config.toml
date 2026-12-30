@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#A65D73"
+backgroundColor = "#FFFCFA"
+secondaryBackgroundColor = "#F3E5E8"
+textColor = "#3B2C32"
+borderColor = "#E4CCD3"
+
+font = "'DM Sans':https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap, sans-serif"
+
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap, sans-serif"
+
+baseRadius = "0.85rem"
+buttonRadius = "full"
+showWidgetBorder = true
