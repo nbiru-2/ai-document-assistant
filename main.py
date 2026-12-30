@@ -9,4 +9,4 @@ def extract_text(file_path):
 
     return full_text
 
-print(extract_text("samples/sample.pdf"))
+#print(extract_text("samples/sample.pdf"))
