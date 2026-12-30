@@ -1,4 +1,6 @@
 import pymupdf
+
+
 def extract_text(file_path):
     full_text = ""
 
@@ -9,4 +11,13 @@ def extract_text(file_path):
 
     return full_text
 
-#print(extract_text("samples/sample.pdf"))
+
+def extract_uploaded_text(file_bytes):
+    full_text = ""
+
+    with pymupdf.open(stream=file_bytes, filetype="pdf") as document:
+        for count, page in enumerate(document, start=1):
+            text = page.get_text()
+            full_text += f"Page {count}\n{text}\n"
+
+    return full_text

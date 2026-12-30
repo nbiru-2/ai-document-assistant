@@ -24,16 +24,20 @@ def ask_ai(question, document_text):
 
     return response.message.content
 
-document = extract_text("samples/sample.pdf")
 
-while True:
-    question = input("Ask a question (q to quit): ")
-    if question== "" or question == " ":
-        print("Did you want to say sth? Enter a text")
-        continue
+if __name__ == "__main__":
 
-    if question.lower().strip() == "q":
-        print("Goodbye!")
-        break
-    answer = ask_ai(question, document)
-    print(f"\nAI: {answer}\n")
+    document = extract_text("samples/sample.pdf")
+
+    while True:
+        question = input("Ask a question (q to quit): ")
+
+        if not question.strip():
+            print("Please enter a question.")
+            continue
+
+        if question.lower().strip() == "q":
+            break
+
+        answer = ask_ai(question, document)
+        print(answer)
