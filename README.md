@@ -6,7 +6,7 @@ content using Retrieval-Augmented Generation (RAG).
 ## Application Demo
 
 
-[▶ Watch the AskHer demonstration]https://github.com/nbiru-2/ai-document-assistant/issues/3#issue-7408224053
+[▶ Watch the AskHer demonstration](https://github.com/nbiru-2/ai-document-assistant/issues/3#issue-7408224053)
 
 ## Application Preview
 
