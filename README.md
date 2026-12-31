@@ -3,7 +3,22 @@
 A locally running AI-powered document assistant that enables
 users to upload PDF documents and ask questions about their
 content using Retrieval-Augmented Generation (RAG).
+## Application Demo
 
+(https://github.com/nbiru-2/ai-document-assistant/issues/3#issue-7408224053)
+## Application Preview
+
+### Document Upload
+
+![AskHer Interface](docs/assets/interface.png)
+
+### AI Question Answering
+
+![Generated Answer](docs/assets/generated-answer.png)
+
+### Retrieved Supporting Sources
+
+![Supporting Sources](docs/assets/supporting-sources.png)
 ## Features
 
 - PDF upload and text extraction
