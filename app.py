@@ -1,6 +1,6 @@
 import streamlit as st
-from main import extract_uploaded_text
-from ai import ask_ai
+from main import extract_uploaded_pages
+from rag import chunk_pages, create_embeddings, ask_with_sources
 
 st.set_page_config(
     page_title="AI Document Assistant",
@@ -8,8 +8,29 @@ st.set_page_config(
     layout="wide"
 )
 
+
+@st.cache_data
+def prepare_document(file_bytes):
+
+    pages = extract_uploaded_pages(file_bytes)
+
+    document_text = "\n\n".join(
+        f"Page {page['page']}\n{page['text']}"
+        for page in pages
+    )
+
+    chunks = chunk_pages(pages)
+
+    embeddings = create_embeddings(
+        [chunk["text"] for chunk in chunks]
+    )
+
+    return document_text, chunks, embeddings
+
+
 # Sidebar
 with st.sidebar:
+
     st.title("AskHer")
     st.divider()
     st.subheader("📁 Your documents")
@@ -30,15 +51,21 @@ st.caption("Less searching. More understanding.")
 
 if uploaded_file is not None:
 
-    document_text = extract_uploaded_text(uploaded_file.getvalue())
+    with st.spinner("Preparing your document..."):
+        document_text, chunks, embeddings = prepare_document(
+            uploaded_file.getvalue()
+        )
 
     with st.sidebar:
+
         st.success(f"{uploaded_file.name} is ready")
+        st.caption(f"{len(chunks)} text chunks indexed")
 
         with st.expander("View document text"):
             st.write(document_text)
 
     with st.form("question_form"):
+
         question = st.text_input(
             "Your question",
             placeholder="What would you like to know?"
@@ -55,14 +82,27 @@ if uploaded_file is not None:
             st.warning("Please enter a question.")
 
         else:
+
             with st.chat_message("user"):
                 st.write(question)
 
-            with st.chat_message("assistant"):
+            with st.chat_message("assistant", avatar="✨"):
+
                 with st.spinner("Reading your document..."):
-                    answer = ask_ai(question, document_text)
+                    answer, sources = ask_with_sources(
+                        question, chunks, embeddings
+                    )
 
                 st.write(answer)
+
+                with st.expander("📚 Supporting sources"):
+
+                    for chunk, score in sources:
+
+                        st.markdown(f"**Page {chunk['page']}**")
+                        st.caption(f"Similarity: {score:.4f}")
+                        st.write(chunk["text"])
+                        st.divider()
 
 else:
     st.info("Upload a PDF from the sidebar to get started.")
