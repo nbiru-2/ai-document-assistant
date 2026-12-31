@@ -5,7 +5,7 @@ users to upload PDF documents and ask questions about their
 content using Retrieval-Augmented Generation (RAG).
 ## Application Demo
 
-(https://github.com/nbiru-2/ai-document-assistant/issues/3#issue-7408224053)
+https://github.com/nbiru-2/ai-document-assistant/issues/3#issue-7408224053
 
 ## Application Preview
 
